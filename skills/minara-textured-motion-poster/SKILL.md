@@ -5,6 +5,11 @@ description: Make Minara campaign motion posters (looping MP4 for X) in the "tex
 
 # Minara textured motion poster
 
+| New Year letter | Seed User tree |
+|---|---|
+| ![New Year letter poster](preview/new-year-letter.gif) | ![Seed User tree poster](preview/seed-user-tree.gif) |
+| [MP4](preview/new-year-letter.mp4) | [MP4](preview/seed-user-tree.mp4) |
+
 A 16:9 (or 4:5 / 9:16) poster whose first frame is the finished poster and which loops seamlessly
 for 6 s. It looks printed, not generated: paper fibre, ink that wobbles and drops out, halftone
 shading, a small set of flat colours, one illustrated hero object, and Minara's own type and logo.

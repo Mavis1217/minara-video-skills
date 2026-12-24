@@ -1,6 +1,6 @@
 # Minara video skills
 
-Eleven [Claude Code](https://claude.com/claude-code) skills for making product videos end to end: brief, script, picture, voiceover, music, cover, packaging, upload. They were built for Minara's launch, promo and tutorial films, and they encode one team's rules (brand palette, Geist type, a signature ease, 2K 60fps delivery). Fork them and swap in your own rules.
+Twelve [Claude Code](https://claude.com/claude-code) skills for making product videos end to end: brief, script, picture, voiceover, music, cover, packaging, upload. They were built for Minara's launch, promo and tutorial films, and they encode one team's rules (brand palette, Geist type, a signature ease, 2K 60fps delivery). Fork them and swap in your own rules.
 
 | Skill | What it does |
 |---|---|
@@ -13,10 +13,11 @@ Eleven [Claude Code](https://claude.com/claude-code) skills for making product v
 | [`minara-music`](skills/minara-music/SKILL.md) | Generates BGM and synced sound effects locally from the script's cue sheet (numpy synth, deterministic): minimal electronic by default, every scene cut hit-synced, ducked under the voiceover. |
 | [`video-cover`](skills/video-cover/SKILL.md) | Makes the cover from the script in your brand kit's own fonts, colours and logo: logo, one title, one key visual, no small text. Exports 2560×1440 + 1280×720 with an overlap check, and can put the cover on the film's first 0.1s. |
 | [`minara-motion-poster`](skills/minara-motion-poster/SKILL.md) | A 3-second "living still" poster: a finished poster from frame 0 where only 2–4 elements move, built in HyperFrames and exported as 2560×1440 60fps with the cover on the first frames. |
+| [`minara-textured-motion-poster`](skills/minara-textured-motion-poster/SKILL.md) | A 6-second looping campaign poster in a printed look: paper grain, riso / halftone ink, one flat 2D hero object, Geist type, subtle natural motion. Two reference posters (New Year letter, seed-user tree), paper-texture generator, Playwright + ffmpeg loop renderer. |
 | [`youtube-viral`](skills/youtube-viral/SKILL.md) | Researches recent high-view YouTube videos in your niche (public search via yt-dlp), extracts the title, thumbnail and description patterns that win, and rewrites your video's packaging with them, every claim checked against the video. |
 | [`video-publish`](skills/video-publish/SKILL.md) | Uploads a finished video to YouTube, Bilibili and Douyin through Safari with computer use: checks the source files, gets the copy approved, fills each platform's form, saves drafts and verifies them. Written in Chinese. |
 
-Typical order: `minara-usecase-points` → `minara-videoscript` → `minara-video` or `minara-usecase-video` → `minara-voiceover` → `minara-music` → `video-cover` → `youtube-viral` → `video-publish`. `minara-motion-poster` stands alone.
+Typical order: `minara-usecase-points` → `minara-videoscript` → `minara-video` or `minara-usecase-video` → `minara-voiceover` → `minara-music` → `video-cover` → `youtube-viral` → `video-publish`. `minara-motion-poster` and `minara-textured-motion-poster` stand alone.
 
 ## Install
 
@@ -48,7 +49,7 @@ Then call them in Claude Code, e.g. `/minara-videoscript`.
 - Brand assets are not included. The Minara name and logo are trademarks of their owner; bring your own logo.
 - The Geist font file in `minara-usecase-video/assets/cover/` is © The Geist Project Authors, licensed under the SIL Open Font License 1.1 (`OFL-Geist.txt`).
 - GSAP and CustomEase are not bundled; `minara-motion-poster/scripts/new_poster.sh` downloads the pinned version. They are © GreenSock under the [GSAP standard license](https://gsap.com/standard-license).
-- The Geist files in `minara-motion-poster/` are under the same OFL (`assets/base/OFL-Geist.txt`).
+- The Geist files in `minara-motion-poster/` are under the same OFL (`assets/base/OFL-Geist.txt`), as is the copy in `minara-textured-motion-poster/assets/` (`OFL-Geist.txt`).
 - `video-publish` and the report templates of `youtube-viral` are in Chinese. The other skills are written in English. A few Chinese phrases remain on purpose: they are trigger words the operator types and UI labels in the HTML templates.
 
 ## License

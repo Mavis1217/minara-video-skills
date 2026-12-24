@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Build Minara With Us</title>
+<meta name="claude:search" content="A looping vintage printed Christmas card style motion poster for Minara's seed user recruitment. Typewriter lettering on textured cream paper, a riso-printed pine sapling in a red pot inside a deep green arch with falling snow, and a gold Seed User tag swinging from the tip. Title Build Minara With Us.">
+<style>
+@font-face{font-family:"Geist";src:url(../assets/Geist-Variable.woff2) format("woff2");font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:#e9e1d1;overflow:hidden}
+body{display:flex;align-items:center;justify-content:center}
+#wrap{position:relative}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;color:#231f1a;
+ background:#f3ece0 url(../assets/textures/cream.jpg) center/cover}
+.abs{position:absolute}
+.ink{color:#231f1a}
+#logo{left:118px;top:92px;display:flex;align-items:center;gap:18px}
+#logo img.av{width:74px;height:74px;border-radius:50%}
+#logo img.wm{height:42px;opacity:.92}
+#title{left:116px;top:404px;font-family:"Geist";font-size:84px;font-weight:650;letter-spacing:-3px;line-height:1;white-space:nowrap}
+#title .r{color:#b8352a}
+#sub{left:120px;top:526px;font-family:"Geist";font-size:46px;font-weight:520;line-height:1.3;letter-spacing:-1.2px;color:#2b261f;white-space:nowrap}
+#sub .hl{background:linear-gradient(180deg,transparent 60%,rgba(217,162,58,.55) 60%,rgba(217,162,58,.55) 90%,transparent 90%);padding:0 3px;margin:0 -3px}
+#foot{left:120px;top:782px;width:520px;padding-top:30px;border-top:1.5px solid rgba(43,38,31,.28);font-family:"Geist";font-size:32px;font-weight:400;color:#5f574c;letter-spacing:-.2px;line-height:1.5;white-space:nowrap}
+#foot div{display:flex;align-items:center;gap:16px}
+#foot div::before{content:"";width:7px;height:7px;border-radius:50%;background:#b8352a;flex:none}
+svg#art,svg#over{position:absolute;left:0;top:0}
+#tag{position:absolute;width:250px;height:68px;left:0;top:0;transform-origin:50% 0;z-index:3}
+#tag svg{position:absolute;left:0;top:-14px;overflow:visible}
+#grainTop{inset:0;background:url(../assets/textures/cream.jpg) center/cover;mix-blend-mode:multiply;opacity:.35;pointer-events:none;z-index:6}
+</style></head><body>
+<div id="wrap"><div id="stage">
+ <div id="logo" class="abs"><img class="av" src="../assets/brand/minara-avatar-santa-hat-circle.png"><img class="wm" src="../assets/brand/minara-wordmark-black.png"></div>
+ <div id="title" class="abs">Build Minara <span class="r">With Us</span></div>
+ <div id="sub" class="abs"><span class="hl">Early access</span>, a <span class="hl">private channel</span>,<br>and a <span class="hl">direct line</span> to the Minara team.</div>
+ <div id="foot" class="abs"><div>Apply by Jan 11</div><div>Seats Limited</div><div>FCFS</div></div>
+ <svg id="art" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+   <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3" result="t"/>
+    <feDisplacementMap in="SourceGraphic" in2="t" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="8" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -4 3.3" result="m"/>
+    <feComposite in="d" in2="m" operator="in"/>
+   </filter>
+   <pattern id="htLight" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="5.5" cy="5.5" r="2.4" fill="#4f7d63"/></pattern>
+   <pattern id="htDark" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="4" cy="4" r="1.9" fill="#173d2b"/></pattern>
+   <pattern id="htRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="4" cy="4" r="2" fill="#7e1f17"/></pattern>
+   <radialGradient id="fadeG"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+   <mask id="glowMask"><circle cx="1370" cy="520" r="300" fill="url(#fadeG)"/></mask>
+   <clipPath id="archClip"><path d="M1050 960 V480 A320 320 0 0 1 1690 480 V960 Z"/></clipPath>
+  </defs>
+  <g filter="url(#rough)">
+   <path d="M1050 960 V480 A320 320 0 0 1 1690 480 V960 Z" fill="#24503b"/>
+   <g clip-path="url(#archClip)">
+    <rect x="1050" y="160" width="640" height="800" fill="url(#htLight)" mask="url(#glowMask)"/>
+    <path d="M1030 892 C 1160 852, 1270 866, 1370 860 C 1480 854, 1590 848, 1710 884 V980 H1030Z" fill="#efe6d6"/>
+   </g>
+  </g>
+  <g id="snowBack" clip-path="url(#archClip)"></g>
+  <rect filter="url(#rough)" x="1022" y="958" width="696" height="4" rx="2" fill="#231f1a"/>
+  <g id="stars" filter="url(#rough)"></g>
+  <g filter="url(#rough)">
+   <ellipse cx="1370" cy="902" rx="118" ry="11" fill="#d6c9b0"/>
+   <g id="tree"></g>
+   <g id="pot">
+    <path d="M1298 792 H1442 L1424 900 H1316 Z" fill="#b8352a"/>
+    <path d="M1380 792 H1442 L1424 900 H1376 Z" fill="url(#htRed)"/>
+    <rect x="1286" y="780" width="168" height="30" rx="5" fill="#c8402f"/>
+    <rect x="1384" y="780" width="70" height="30" rx="5" fill="url(#htRed)"/>
+    <path fill="none" stroke="#efe6d6" stroke-width="5" stroke-linejoin="round" d="M1318 846 l13 -13 l13 13 l13 -13 l13 13 l13 -13 l13 13 l13 -13 l13 13"/>
+   </g>
+  </g>
+  <path id="string" fill="none" stroke="#231f1a" stroke-width="2.2" stroke-linecap="round"/>
+ </svg>
+ <div id="tag"><svg width="250" height="88" viewBox="0 -16 250 88">
+  <g filter="url(#rough)">
+   <rect x="0" y="0" width="250" height="68" rx="34" fill="#d9a23a"/>
+   <circle cx="125" cy="0" r="11" fill="none" stroke="#d9a23a" stroke-width="6"/>
+   <circle cx="34" cy="34" r="10" fill="#b8352a"/>
+  </g>
+  <text x="56" y="45.5" font-family="Geist" font-weight="700" font-size="32" letter-spacing="-0.6" fill="#1f1a14">Seed User</text>
+ </svg></div>
+ <div id="grainTop" class="abs"></div>
+</div></div>
+<script>
+{
+const L=6,TAU=Math.PI*2,NS='http://www.w3.org/2000/svg';
+const BX=1370,BY=784;
+const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
+const tree=document.getElementById('tree');
+const root=el('g',{},tree);
+el('rect',{x:-9,y:-70,width:18,height:72,rx:3,fill:'#6e4429'},root);
+const TIERS=[[-56,126,112],[-128,98,104],[-194,70,94],[-252,44,82]];
+let parent=root,prevY=0;
+const tierEls=TIERS.map(([y,w,h],i)=>{
+ const g=el('g',{},parent);const ry=y-prevY;prevY=y;
+ el('path',{d:`M0 ${-h} L${w} 0 Q ${w*.5} 12 0 10 Q ${-w*.5} 12 ${-w} 0 Z`,fill:'#3f8a5c'},g);
+ el('path',{d:`M0 ${-h} L${w} 0 Q ${w*.5} 12 0 10 Z`,fill:'url(#htDark)'},g);
+ if(i<3){el('circle',{cx:w*.42,cy:-h*.16,r:7.5,fill:i%2?'#d9a23a':'#b8352a'},g);el('circle',{cx:-w*.5,cy:-h*.1,r:6.5,fill:i%2?'#b8352a':'#d9a23a'},g);}
+ parent=g;return {g,y:ry};});
+const tipMark=el('circle',{cx:0,cy:-82,r:0},tierEls[3].g);
+const sb=document.getElementById('snowBack');
+const FL=[];for(let i=0;i<26;i++)FL.push({x:1062+((i*137)%620),y0:((i*211)%560),k:1+(i%2),s:2.4+((i*7)%5)*.85,ph:(i*1.618)%1*TAU});
+FL.forEach(f=>f.c=el('circle',{r:f.s,fill:'#efe6d6'},sb));
+const stars=document.getElementById('stars');
+function burst(n,r1,r2){let d='';for(let i=0;i<n*2;i++){const a=i*Math.PI/n-Math.PI/2,r=i%2?r2:r1;d+=(i?'L':'M')+(Math.cos(a)*r).toFixed(1)+' '+(Math.sin(a)*r).toFixed(1);}return d+'Z';}
+const ST=[[1128,300,34,'#d9a23a',8],[1660,250,26,'#d9a23a',4],[1752,640,20,'#b8352a',4],[985,600,17,'#d9a23a',4],[1592,176,12,'#b8352a',4]];
+const starEls=ST.map(([x,y,r,c,n],i)=>{const g=el('g',{},stars);el('path',{d:burst(n,r,r*(n===8?.32:.3)),fill:c},g);if(n===8)el('circle',{r:r*.18,fill:'#efe6d6'},g);return {g,x,y,i,n};});
+const tag=document.getElementById('tag'),str=document.getElementById('string');
+function render(T){
+ const t=((T%L)+L)%L,ph=t/L,w=TAU*ph;
+ const base=1.2*Math.sin(w)+0.3*Math.sin(2*w+1.1);
+ root.setAttribute('transform',`translate(${BX} ${BY}) rotate(${base})`);
+ const ang=i=>0.55*Math.sin(w-0.6*(i+1))+0.15*Math.sin(2*w-1.0*(i+1));
+ tierEls.forEach((e,i)=>e.g.setAttribute('transform',`translate(0 ${e.y}) rotate(${ang(i)})`));
+ const m=tipMark.getCTM();const TX=m.e+m.c*(-82),TY=m.f+m.d*(-82);
+ // tag: 2D pendulum only, lagging the tree
+ const sw=(6*Math.sin(w-1.3)+1.2*Math.sin(2*w-2.2))*Math.PI/180;
+ const cord=66,hx=TX+Math.sin(sw)*cord,hy=TY+4+Math.cos(sw)*cord;
+ str.setAttribute('d',`M${TX} ${TY+4} L ${hx} ${hy}`);
+ tag.style.left=(hx-125)+'px';tag.style.top=(hy+11)+'px';tag.style.transform=`rotate(${-sw*180/Math.PI}deg)`;
+ FL.forEach(f=>{const y=((f.y0+600*f.k*ph)%600)+290,x=f.x+Math.sin(w*f.k+f.ph)*10;f.c.setAttribute('cx',x);f.c.setAttribute('cy',y);});
+ starEls.forEach(s=>{const k=1+0.07*Math.sin(w+s.i*1.3);s.g.setAttribute('transform',`translate(${s.x} ${s.y}) rotate(${s.n===8?45*ph:0}) scale(${k})`);});
+}
+window.render=render;
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);document.getElementById('stage').style.transform=`scale(${s})`;const w=document.getElementById('wrap');w.style.width=1920*s+'px';w.style.height=1080*s+'px';}
+addEventListener('resize',fit);fit();
+const t0=performance.now();
+function loop(){if(!window.__manual)render((performance.now()-t0)/1000);requestAnimationFrame(loop);}
+render(0);requestAnimationFrame(loop);
+}
+</script></body></html>

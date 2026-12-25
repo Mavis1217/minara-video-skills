@@ -26,4 +26,4 @@ P = np.array(path); n = len(P); t = np.arange(n) * 2 * np.pi / n
 B = np.stack([np.ones(n)] + [fn(k * t) for k in (1, 2, 3) for fn in (np.sin, np.cos)], 1)
 off = np.abs(P - B @ np.linalg.lstsq(B, P, rcond=None)[0]).max()
 print(('PASS' if off <= .35 else 'FAIL') + f' figure leaves its smooth path by {off:.2f} px at most (want <= 0.35)')
-sys.exit(off > .35)
+sys.exit(int(off > .35))

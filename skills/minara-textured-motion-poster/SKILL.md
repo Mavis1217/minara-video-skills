@@ -1,121 +1,158 @@
 ---
 name: minara-textured-motion-poster
-description: Make Minara campaign motion posters (looping MP4 for X) in the "textured print" style — paper grain, riso/halftone ink, one flat 2D hero object, Geist type, subtle natural loop. Use for Minara event, holiday or recruitment posters, and for "纸张质感海报", "复古印刷风动效海报", "riso 风格", "活动动效海报" or when asked for this poster style or its keywords.
+description: Make bold Minara campaign motion posters (seamless looping MP4 + 4K still for X) in the "textured print" style - a big Minara 2D character or hero object, layered paper-cut scene, halftone ink, huge Geist headline, and one real motion event such as AI trading tools flying out of a gift sack. Use for Minara event, holiday or recruitment posters, and for "动效海报", "节日海报", "圣诞海报", "纸张质感海报", "复古印刷风动效海报", "riso 风格", "活动动效海报".
 ---
 
 # Minara textured motion poster
 
-| New Year letter | Seed User tree |
+| Christmas leap | Christmas gift sack |
 |---|---|
-| ![New Year letter poster](preview/new-year-letter.gif) | ![Seed User tree poster](preview/seed-user-tree.gif) |
-| [MP4](preview/new-year-letter.mp4) | [MP4](preview/seed-user-tree.mp4) |
+| ![Minara leaping with a red sack, AI tools flying out](preview/christmas-leap.gif) | ![Minara presenting AI tools that fly out of a gift sack](preview/christmas-gift-sack.gif) |
+| [MP4](preview/christmas-leap.mp4) | [MP4](preview/christmas-gift-sack.mp4) |
 
-A 16:9 (or 4:5 / 9:16) poster whose first frame is the finished poster and which loops seamlessly
-for 6 s. It looks printed, not generated: paper fibre, ink that wobbles and drops out, halftone
-shading, a small set of flat colours, one illustrated hero object, and Minara's own type and logo.
+The first frame is the finished poster; the loop is seamless. It must stop a thumb on a phone:
+**one huge picture, one huge headline, one thing that really happens.**
 
-Two finished references live in `examples/` (open them in a browser, they animate):
-- `new-year-letter.html` — midnight-navy paper, cream envelope "To: You / From: Minara", Minara
-  stamp + postmark, a letter that eases out; gold dust rising.
-- `seed-user-tree.html` — cream paper, deep-green arch window, riso pine sapling in a red pot,
-  gold "Seed User" role tag swinging on a cord; snow inside the arch.
+## 0. Start here, every time
 
-Start a new poster by copying the closer example and replacing the hero, copy and palette.
+**Copy a finished example and change it. Do not design from a blank page** - posters written from
+scratch from this text came out flat and ordinary.
 
-## Style keywords (for briefs or image models)
+| Brief | Copy |
+|---|---|
+| Character in mid-air or running, holding something | `examples/christmas-leap.html` |
+| Character standing or presenting, open hand, container on the ground | `examples/christmas-gift-sack.html` |
+| The user explicitly asks for a quiet, minimal, object-only poster | `examples/new-year-letter.html`, `examples/seed-user-tree.html` |
 
-EN: textured print poster, risograph, screen-print, halftone dot shading, hand-cut paper edges,
-paper grain and fibres, mid-century modern holiday card, flat 2D illustration, limited palette
-(4–5 inks), one hero object, generous negative space, editorial left-aligned typography, Geist
-sans, warm and quiet, subtle looping motion, no 3D, no glossy gradients, no glow-heavy UI.
+The two quiet examples fail the gates below on purpose. Never use them as the default look.
 
-中文：纸张质感动效海报、孔版印刷（riso）、丝网印刷、半色调网点阴影、手工剪纸边缘、纸张颗粒和纤维、
-复古中世纪现代节日卡片、扁平 2D 插画、4–5 个限定色、单一主体物、大量留白、左对齐编辑式排版、Geist 字体、
-温暖克制、轻微循环动效、不要 3D、不要光滑渐变、不要发光感 UI。
+Then work in this order: picture -> layout -> headline -> scene layers -> motion -> check -> encode.
 
-## Look
+## 1. Gates (a poster that misses one is not finished)
 
-**Paper (background).** `scripts/make_paper.py cream|navy|"#hex" out.jpg` makes the base texture
-(grain + fibres + blotches + vignette; dark papers get a warm glow behind the hero). Lay the cream
-texture over everything again with `mix-blend-mode: multiply` (light paper, opacity ~.35) or
-`soft-light` (dark paper, ~.5) so text and art sit *in* the paper.
+`python3 scripts/check_poster.py poster.html --loop 8` measures the first six.
 
-**Palettes that worked.**
-- Cream paper `#f3ece0` · ink `#231f1a` · deep green `#24503b` · Christmas red `#b8352a` · mustard gold `#d9a23a`.
-- Navy paper `#16223a` · cream `#f4ebdd` · envelope cream `#efe4cf` · gold `#e8b85a` · postmark red `#9b3a2e`.
-Keep to 4–5 inks. One warm accent carries the eye (red or gold), used sparingly.
+1. **Headline >= 132 px** at 1920 wide (references: 154 and 166), weight 650+, one or two lines, spanning about 35-42% of the width.
+2. **At most 25% empty canvas** (references: 15-18%). Flat colour with grain on it counts as empty.
+3. **Copy: logo + headline.** Nothing else unless the user supplied it. Never invent a kicker, slogan, subtitle, edition name, date line or footer. If a campaign needs rules or dates, at most 4 short lines, 32 px+.
+4. **No text under 24 px** except tiny details drawn into the art. No tracked capitals.
+5. **Motion event**: at the peak at least 6% of pixels have changed. Floating and twinkling alone fails.
+6. **Seamless loop**, and every asset loads.
+7. **Hero is 85-100% of the canvas height**, or cropped by the bottom edge. Together, hero and tools fill the right 55-60%.
+8. **At least five depth layers** (section 3), with real overlaps between them.
 
-**Ink texture (SVG filters, copy from the examples).**
-- `#rough`: `feTurbulence` (baseFrequency ≈ .03) → `feDisplacementMap` scale 3–5 for wobbly hand-cut
-  edges, then a fine noise mask (`feComposite in`) for ink drop-out. Use it on large flat shapes
-  (arch, flap, pot, stars).
-- `#edge`: the displacement only, no drop-out. Use it on anything that must stay opaque or carries
-  text (letter, envelope front, tags) — the drop-out mask makes shapes see-through.
-- Halftone: `<pattern>` of dots rotated 30°, laid over the dark half of a shape for shading
-  (tree's right half, pot's shadow side, a glow inside a window shape via a radial mask).
-- Split-tone flat shading: light half + dark half of each shape (mid-century style), never gradients.
+## 2. The hero
 
-**Hero object.** One object, drawn flat, large enough to own the right half: envelope, sapling in a
-pot, gift tag, etc. Ground it (shadow ellipse, ground line, snow mound). Few, deliberate details
-(stamp perforations, postmark wave lines, zigzag band). Small accents: 4-point / 8-point starbursts,
-snow dots, gold dust. No photographic or 3D rendering.
+Use the picture the user gives you **as it is**. Never redraw, restyle or re-proportion the character.
 
-## Type and layout
+**Needs a picture first?** Write the user an image prompt: edit an approved full-body Minara picture and
+change only outfit and background, so face and proportions survive. Ask for flat `#00B140` green, or
+flat `#0047FF` blue when the outfit has green in it. Never white: white fur and collars cannot be cut out.
+Ask for the pose to do something (leap, present, pull, throw), hands clearly holding or open, the
+container's mouth wide open and **empty** - the tools are drawn here, so labels stay sharp and can move.
 
-- **Font: Geist only** (Minara's official typeface; `assets/Geist-Variable.woff2`). No typewriter or
-  serif fonts; no letter-jitter tricks.
-- **Logo, top-left:** circular avatar (`assets/brand/minara-avatar-circle.png`, or the Santa-hat version
-  for holidays) + official wordmark (`assets/brand/minara-wordmark-black.png` / `-white.png`). Never retype
-  the wordmark. Brand files are not in the repo: copy them from `$BRAND_DIR/logo/` first (see
-  `assets/brand/README.md`).
-- **Left column, three anchors:** logo at top · headline group vertically centred on the hero · info
-  block at the bottom, its baseline aligned with the hero's ground line.
-- Headline: one or two lines, 84–110 px, weight ~650, tracking −3 to −4.5 px; one phrase may take
-  the accent colour.
-- Subtitle (the benefit / the hook): at most **two lines**, 38–46 px, break at a natural comma.
-  Key phrases can get a gold highlighter underline (gradient band behind 60–90% of the line height).
-- Info block (dates, seats, rules): visibly lighter — weight 400, muted colour, 32 px (still readable on
-  a phone), each item on its own line with a small accent dot, separated from the subtitle by a thin
-  rule + space. Never a long single row of "A · B · C".
-- An optional small kicker above the headline in the accent colour.
-- Keep copy minimal: logo + headline + one subtitle + ≤3 info lines. Long rules/prompts go in the
-  post text, not the poster ("Prompt in the post below ↓").
-- Small text never below ~30 px at 1920 wide.
+**Cut it out into two layers:**
 
-## Motion (6 s seamless loop)
+```bash
+python3 scripts/cutout.py fig.png assets/characters/minara-x --grid 230,390,570,620   # read coordinates off this
+python3 scripts/cutout.py fig.png assets/characters/minara-x --mouth "286,492 310,510 ..."
+python3 scripts/cutout.py fig.jpg assets/characters/minara-x --key blue               # flat colour background
+```
 
-Write every movement as a function of `ph = t / L` (L = 6) so frame L equals frame 0:
-- Sway / float: `a·sin(2πph) + b·sin(4πph + φ)` (two harmonics feel organic). Amplitudes small:
-  1–1.5° rotation, 6–8 px float.
-- Secondary motion lags: upper parts / hanging things trail the base by a phase offset. Build bends
-  as nested `<g>` transforms (each tier rotates relative to its parent) so shapes stay connected.
-- Hanging tags: 2D pendulum only (±5–6°), lagging the object they hang from. **No 3D flips/rotateY.**
-- Sliding parts (letter out of envelope): eased `0.5 − 0.5·cos` so it starts and ends at rest.
-- Particles (snow falling, dust rising): position `(y0 + range·k·ph) % range` with integer k,
-  opacity `sin(π·p)` so they fade in/out instead of popping; clip to the hero's window if needed.
-- Stars: gentle scale/opacity breathing; rotate only by one symmetry step per loop.
-- Paper, text and logo never move. Nothing fast, no hard cuts, nothing flashing.
+`minara-x.webp` is the whole figure. `minara-x-front.webp` is the figure without the inside and back rim
+of the container. Stack: whole figure -> tools -> front layer. That sandwich is what makes a tool come
+**out of** the sack instead of sliding over it, and lets tools pass behind her.
 
-## Build and deliver
+**Place it by its pose:**
+- In the air: whole body visible, shadow ellipse on the ground that shrinks as she rises.
+- Standing with a container: enlarge until the bottom edge crops the legs, and let a foreground drift
+  cover the base so the container sits on something. Never leave a container floating beside her.
+- An open palm gets a tool resting above it. A pointing or waving hand gets clear space.
 
-1. Put the brand files in `assets/brand/`. Copy an example into a working folder next to `assets/`
-   (paths are `../assets/...`), edit copy,
-   palette, hero and `render(t)`. The page must expose `window.render(t)` and stop its own loop when
-   `window.__manual = true` (the examples already do).
-2. Check stills before encoding: `python3 scripts/render_mp4.py poster.html --stills 0,3`. Look at them;
-   fix overlaps, see-through shapes, text near the hero.
-3. Encode: `python3 scripts/render_mp4.py poster.html Minara_<Name>.mp4 --seconds 6`
-   (1920×1080, 60 fps, H.264, CRF 16). For 4:5 use `--size 1080,1350` and a page built at that size.
-4. For a shareable web version, inline assets: `python3 scripts/inline_assets.py poster.html out/index.html`
-   and publish that file.
-5. Send the MP4; the first frame doubles as the cover.
+## 3. Scene layers, back to front
 
-## Lessons from review (avoid)
+1. Coloured paper: `scripts/make_paper.py "#143d2d" green.jpg`.
+2. Broken paper rays or a similar large shape behind the hero, one step lighter than the paper.
+3. A big disc / window (radius 430-500), two or three steps lighter, with **halftone dots that grow** toward one side. Not a faint even dot pattern.
+4. Horizon: split-tone pines, buildings, hills - at different sizes, and also **under the headline**, so the left half is a place too.
+5. Ground in two overlapping tones.
+6. The hero and tools, each with the same hard offset shadow (`drop-shadow(9px 9px 0 ...)`), like stacked paper.
+7. A foreground shape that crosses the hero's base, and something along the top edge (string lights, garland, bunting).
+8. Snow / confetti / stars, kept **behind** the hero and away from the text: a dot beside a word reads as punctuation, a white dot on red reads as a hole.
+9. The cream paper texture over everything, `multiply`, opacity ~.3.
 
-- "AI look": glossy gradients, glowing UI cards, perfectly even layouts, tracked dot-separated footer rows.
-- 3D flips in a 2D illustration; mechanical constant-speed rotation.
-- Too many lines in the subtitle; info text too small for phones; info styled the same weight as
-  the subtitle (no hierarchy).
-- A tag/label hanging in front of the hero can hide it — keep labels big enough to read (≥ 30 px text)
-  and offer to hang them to the side.
-- Speckle/drop-out filter on objects that must be opaque (they turn see-through).
+**Contrast comes first.** Hero and ground must be opposites: red outfit on deep green, black suit on gold
+over red paper, white outfit on green. Avoid muted-on-muted (slate arch on navy).
+Palettes: green `#143d2d` / `#2f7453` / cream `#f7efe0` / red `#c5281f` / gold `#eeb348`; or red paper
+`#b2301f` / gold / cream / ink `#231f1a`. Navy `#16223a` needs a large gold or cream shape behind the hero.
+
+## 4. Tools and props
+
+- 5-6 tools, each with **its own silhouette and its own drawing**: gold speech bubble (Copilot), candlestick
+  card (Charts), red card with nodes (Automation), bell with a badge (Price alert), folded newspaper (News),
+  sliders (Strategy). Use the user's feature names if given.
+- Never one card template repeated with a line icon and 01 / 02 / 03.
+- One or two words per tool, 29 px+. Drawn detail, not icon-font glyphs.
+- Different tilts (+-5 to 9 degrees) and sizes; vary the spacing; some overlap the disc's edge. None covers her face, her hands or the headline.
+- Something always peeks out of the container (phone, winking robot), so it never looks empty.
+- No invented prices, returns or performance numbers.
+
+## 5. Type
+
+Geist only. Headline left, optically centred on the free space, cream on dark. Logo top-left: circular
+avatar (Santa-hat version in December) + official wordmark; never retype the wordmark. Brand files are not
+in the public repo, see `assets/brand/README.md`. Between "tt" or other touching letters add
+`-webkit-text-stroke:.8px` in the text colour, or a hairline gap shows at 4K.
+
+## 6. Motion: one event per 8 s loop
+
+1. 0-2.9 s: finished poster, tools hover (7-9 px).
+2. 2.9-4.4 s: tools dive back into the container, one after another.
+3. 4.75-7.3 s: they burst out one by one, 0.3 s apart: small to full size, on an arc, with overshoot, spin
+   settling, a gold trail and sparks from the mouth.
+4. Settled again before the loop point.
+
+Rules:
+- Everything is a pure function of `t`, periodic in the loop length. Expose `window.render(t)` and stop the page's own loop when `window.__manual` is true.
+- **The character moves only as one rigid paper cut-out** (+-0.8 to 1.7 degrees, up to 17 px). Never bend, warp or puppet arms, hair or skirt: it looks broken. The front layer and anything peeking out share exactly her transform.
+- Other events that work: letter pulled from an envelope and unfolded, fireworks lighting the scene, a door opening. No 3D flips, no hard cuts.
+
+## 7. Check, then deliver
+
+```bash
+python3 scripts/check_poster.py poster.html --loop 8
+python3 scripts/render_mp4.py poster.html --stills 0,3.3,4.2,5.1,5.6,6.4
+python3 scripts/render_mp4.py poster.html Minara_<Name>.mp4 --seconds 8
+python3 scripts/inline_assets.py poster.html out/index.html     # single-file web version
+```
+
+**Look at the stills**, and at half size as on a phone:
+- Is she the first thing you see and the headline the second?
+- Do tools clearly come from inside the container, with nothing jumping in front of her face?
+- Any see-through holes, coloured fringe on the hair, dots by the text, labels cut off?
+- Next to the two previews above, does it look weaker? Then enlarge the hero, enlarge the headline and delete copy before adding any decoration.
+
+Deliver the MP4 and a 3840x2160 still of frame 0. Other sizes: build the page at that size, do not crop.
+
+## What made earlier attempts look ordinary
+
+| Seen | Do instead |
+|---|---|
+| Flat navy background with a few stars | Paper + rays + disc + horizon + ground + foreground |
+| Headline around 105 px, then kicker, subtitle, slogan, edition line and date | 154-166 px headline and no other copy |
+| Three identical cream cards numbered 01-03 with line icons | Six different drawn objects |
+| Cards parked beside an empty sack | Two-layer cut-out, tools burst from inside |
+| Small copies of icons drifting over the cards | Each tool exists once |
+| Muted arch close to the background colour | Disc clearly lighter, growing halftone |
+| Limbs or hair animated separately | One rigid cut-out |
+| Outfit in one flat red with black tights and boots | Two-colour outfit with fur, gold detail and coloured shoes |
+
+## Ink texture recipes (in every example)
+
+- `#rough`: turbulence displacement + fine drop-out mask. Large flat shapes only (disc, trees).
+- `#edge`: displacement only. Anything that must stay opaque or carry text (tools, letters, snow ground).
+- Split-tone shading: a light half and a dark half per shape, never a gradient.
+
+Keywords - EN: textured print poster, risograph, halftone, hand-cut layered paper, limited palette, anime
+character cut-out, bold headline, dynamic composition, seamless loop. 中文：纸张质感动效海报、孔版印刷、
+半色调网点、手工剪纸层次、限定色、二次元人物主视觉、超大标题、动感构图、道具从袋中飞出、无缝循环。

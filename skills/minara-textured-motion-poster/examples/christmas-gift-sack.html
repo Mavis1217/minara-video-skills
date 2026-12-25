@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Merry Christmas from Minara</title>
+<meta name="claude:search" content="A looping Christmas motion poster for Minara titled Merry Christmas. The 2D Minara character in a red snowflake dress and Santa hat presents an open red gift sack; AI trading tools (Copilot, charts, automation, price alert, news, strategy) pop out of the sack and float around her on dark green textured paper with snow and string lights.">
+<style>
+@font-face{font-family:"Geist";src:url(../assets/Geist-Variable.woff2) format("woff2");font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:#0c271d;overflow:hidden}
+body{display:flex;align-items:center;justify-content:center}
+#wrap{position:relative}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;font-family:"Geist",system-ui,sans-serif;color:#f7efe0;background:#143d2d url(../assets/textures/green.jpg) center/cover}
+.abs{position:absolute}
+#stage>svg{position:absolute;left:0;top:0;overflow:visible}
+#logo{left:120px;top:122px;display:flex;align-items:center;gap:18px}
+#logo .av{width:78px;height:78px}#logo .wm{height:42px;margin-top:-6px}
+#title{left:111px;top:452px;font-size:154px;font-weight:660;letter-spacing:-7.4px;line-height:.98;white-space:nowrap;-webkit-text-stroke:.8px #f7efe0}
+.fig{left:792px;top:52px;width:1454.6px;height:1113.6px;transform-origin:42% 96%}
+#fb{filter:drop-shadow(9px 9px 0 rgba(6,30,21,.42))}
+#grain{inset:0;background:url(../assets/textures/cream.jpg) center/cover;mix-blend-mode:multiply;opacity:.3;pointer-events:none}
+</style></head><body>
+<div id="wrap"><div id="stage">
+<svg id="bg" width="1920" height="1080" viewBox="0 0 1920 1080">
+ <defs>
+  <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+   <feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="5" result="t"/>
+   <feDisplacementMap in="SourceGraphic" in2="t" scale="6" xChannelSelector="R" yChannelSelector="G" result="d"/>
+   <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="2" result="n"/>
+   <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -.9 1.35" result="m"/>
+   <feComposite in="d" in2="m" operator="in"/>
+  </filter>
+  <filter id="edge" x="-10%" y="-10%" width="120%" height="120%">
+   <feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="5" result="t"/>
+   <feDisplacementMap in="SourceGraphic" in2="t" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <clipPath id="mc"><circle cx="1430" cy="560" r="500"/></clipPath>
+ </defs>
+ <g id="rays"></g>
+ <g filter="url(#rough)"><circle cx="1430" cy="560" r="500" fill="#2f7453"/><g id="tone" clip-path="url(#mc)" fill="#5d9c74"></g></g>
+ <g id="stars"></g>
+ <g id="trees" filter="url(#rough)"></g>
+ <g filter="url(#edge)"><path d="M-20 985C260 915 560 1010 900 962S1500 905 1940 975V1100H-20Z" fill="#cfdccb"/><path d="M-20 1020C300 960 640 1040 980 992S1620 960 1940 1010V1100H-20Z" fill="#f7efe0"/></g>
+  <g id="snowB" fill="#f7efe0"></g><g id="snowF" fill="#fffaf0"></g>
+ <g id="cord"></g>
+</svg>
+<img id="fb" class="abs fig" src="../assets/characters/minara-sack.webp" alt="Minara">
+<svg id="tools" width="1920" height="1080" viewBox="0 0 1920 1080"><g id="peek"></g></svg>
+<img id="ff" class="abs fig" src="../assets/characters/minara-sack-front.webp" alt="">
+<svg id="over" width="1920" height="1080" viewBox="0 0 1920 1080"></svg>
+<svg width="1920" height="1080" viewBox="0 0 1920 1080"><g filter="url(#edge)"><path d="M700 1100C850 1052 1010 1026 1180 1034S1500 1062 1640 1040S1850 1010 1940 1016V1110H700Z" fill="#fffaf0"/><path d="M1010 1052q120 -26 260 -6M1660 1056q90 -20 190 -18" fill="none" stroke="#cfdccb" stroke-width="6" stroke-linecap="round"/></g></svg>
+<div id="grain" class="abs"></div>
+<div id="logo" class="abs"><img class="av" src="../assets/brand/minara-avatar-santa-hat-circle.png" alt=""><img class="wm" src="../assets/brand/minara-wordmark-white.png" alt="Minara"></div>
+<div id="title" class="abs">Merry<br>Christmas</div>
+</div></div>
+<script>
+{
+const L=8,TAU=Math.PI*2,$=i=>document.getElementById(i),sin=Math.sin,cos=Math.cos;
+const NS='http://www.w3.org/2000/svg',el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e;};
+const cl=x=>Math.min(1,Math.max(0,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x);};
+// halftone on the moon, denser toward the upper left
+{let d='';for(let u=-46;u<=46;u++)for(let v=-46;v<=46;v++){const x=(u*cos(.52)-v*sin(.52))*17,y=(u*sin(.52)+v*cos(.52))*17;if(x*x+y*y>515*515)continue;const r=7.6*ss(-60,540,-x*.75-y*.7);if(r>.9)d+=`M${(1430+x-r).toFixed(1)} ${(560+y).toFixed(1)}a${r.toFixed(1)} ${r.toFixed(1)} 0 1 0 ${(2*r).toFixed(1)} 0a${r.toFixed(1)} ${r.toFixed(1)} 0 1 0 ${(-2*r).toFixed(1)} 0`;}el('path',{d},$('tone'));}
+for(let i=0;i<30;i++){const a=i/30*TAU,R=i%2?640:700,q=.05;el('path',{d:`M${1430+535*cos(a-q*.6)} ${560+535*sin(a-q*.6)}L${1430+R*cos(a-q)} ${560+R*sin(a-q)}L${1430+R*cos(a+q)} ${560+R*sin(a+q)}L${1430+535*cos(a+q*.6)} ${560+535*sin(a+q*.6)}Z`,fill:'#1f573f',opacity:.8},$('rays'));}
+// split-tone pines
+const pine=(x,y,h)=>{const g=el('g',{transform:`translate(${x} ${y}) scale(${h/200})`},$('trees'));el('rect',{x:-7,y:-18,width:14,height:26,fill:'#5b3a22'},g);
+ for(const[w,b,t]of[[74,-14,-104],[60,-68,-150],[42,-118,-200]]){el('path',{d:`M0 ${t}L${w} ${b}Q0 ${b+13} ${-w} ${b}Z`,fill:'#1d5a40'},g);el('path',{d:`M0 ${t}L${w} ${b}Q${w/2} ${b+7} 0 ${b+7}Z`,fill:'#0f3324'},g);}
+ el('path',{d:'M0 -200L16 -172Q8 -166 0 -172Q-8 -164 -16 -172Z',fill:'#f7efe0'},g);};
+[[60,985,150],[168,978,215],[285,985,130],[820,985,190],[925,985,140],[1880,975,250]].forEach(a=>pine(...a));
+// string lights
+const LT=[];{const c=$('cord'),n=6,w=1960/n;let d='M-20 6';for(let i=0;i<n;i++){d+=`q${w/2} 92 ${w} 0`;}
+ el('path',{d,fill:'none',stroke:'#0a2219','stroke-width':4},c);
+ for(let i=0;i<n;i++)for(let j=0;j<4;j++){const u=(j+.5)/4,x=-20+(i+u)*w,y=6+184*u*(1-u)*.5*1;const yy=6+2*u*(1-u)*92,g=el('g',{transform:`translate(${x.toFixed(1)} ${yy.toFixed(1)}) rotate(${(sin(i*4+j)*9).toFixed(1)})`},c),k=(i*4+j)%4,C=['#eeb348','#d63a2c','#f7efe0','#6fb58a'][k];
+  const h=el('circle',{cy:18,r:26,fill:C},g);el('rect',{x:-5,y:-2,width:10,height:9,rx:2,fill:'#0a2219'},g);el('path',{d:'M-9 7H9C15 20 8 32 0 35C-8 32 -15 20 -9 7Z',fill:C},g);LT.push({h,k});}}
+const burst=(r,s=.26)=>{let d='';for(let i=0;i<8;i++){const a=i*Math.PI/4-Math.PI/2,q=i%2?r*s:r;d+=(i?'L':'M')+(cos(a)*q).toFixed(1)+' '+(sin(a)*q).toFixed(1);}return d+'Z';};
+const ST=[[640,190,18],[600,330,28],[868,420,15],[1868,170,20],[1240,118,12],[905,730,11]].map(([x,y,r],i)=>({x,y,i,g:el('path',{d:burst(r),fill:'#eeb348'},$('stars'))}));
+// EDIT ME 3 · the tools. Each has its OWN silhouette and drawing; do not reuse one card with a new icon.
+// --- the AI trading tools, drawn as paper cut-outs
+const INK='#231f1a',CR='#fbf4e6',RED='#c5281f',GR='#2c7a55',GO='#eeb348';
+const tx=(p,s,x,y,z,f,w=640,a='middle')=>{const t=el('text',{x,y,'font-size':z,'font-weight':w,'text-anchor':a,fill:f,'letter-spacing':-.04*z},p);t.textContent=s;};
+const cut=(p,d,f)=>{el('path',{d,fill:'#061e15',opacity:.42,transform:'translate(7 8)',filter:'url(#edge)'},p);el('path',{d,fill:f,filter:'url(#edge)'},p);};
+const rr=(x,y,w,h,r)=>`M${x+r} ${y}h${w-2*r}a${r} ${r} 0 0 1 ${r} ${r}v${h-2*r}a${r} ${r} 0 0 1 ${-r} ${r}h${2*r-w}a${r} ${r} 0 0 1 ${-r} ${-r}v${2*r-h}a${r} ${r} 0 0 1 ${r} ${-r}Z`;
+const DRAW=[
+ p=>{cut(p,'M-64 -54H64a26 26 0 0 1 26 26V22a26 26 0 0 1 -26 26H-18L-50 78V48H-64a26 26 0 0 1 -26 -26V-28a26 26 0 0 1 26 -26Z',GO);el('path',{d:burst(25,.3),fill:RED,transform:'translate(-8 -21)'},p);el('path',{d:burst(11,.3),fill:CR,transform:'translate(22 -36)'},p);tx(p,'Copilot',0,32,32,INK);},
+ p=>{cut(p,rr(-92,-76,184,152,14),CR);[[-66,-6,30,0],[-42,-20,34,1],[-18,-8,26,0],[6,-32,36,1],[30,-42,30,1],[54,-58,34,1]].forEach(([x,y,h,u])=>{const f=u?GR:RED;el('path',{d:`M${x+6} ${y-9}V${y+h+9}`,stroke:f,'stroke-width':3},p);el('rect',{x,y,width:13,height:h,rx:2,fill:f},p);});tx(p,'Charts',0,62,30,INK);},
+ p=>{cut(p,rr(-100,-72,200,144,14),RED);el('path',{d:'M-62 -20H-34C-14 -20 -18 -44 4 -44H40M-34 -20C-14 -20 -18 6 4 6H40',fill:'none',stroke:CR,'stroke-width':5},p);[[-82,-38,GO],[30,-62,CR],[30,-12,CR]].forEach(([x,y,f])=>el('rect',{x,y,width:36,height:36,rx:9,fill:f},p));el('path',{d:'M-61 -33L-72 -17H-64L-67 -7L-55 -23H-63Z',fill:INK},p);el('path',{d:'M40 -44l6 6 11 -12M40 6l6 6 11 -12',fill:'none',stroke:GR,'stroke-width':5,'stroke-linecap':'round','stroke-linejoin':'round'},p);tx(p,'Automation',0,56,31,CR);},
+ p=>{cut(p,'M0 -92a12 12 0 0 1 12 14C44 -70 54 -44 56 -8C57 14 64 22 74 32V44H-74V32C-64 22 -57 14 -56 -8C-54 -44 -44 -70 -12 -78A12 12 0 0 1 0 -92Z',GO);el('path',{d:'M12 -78C44 -70 54 -44 56 -8C57 14 64 22 74 32V44H34C40 0 40 -50 12 -78Z',fill:'#d18f2c'},p);el('path',{d:'M-18 48a18 16 0 0 0 36 0Z',fill:INK},p);el('circle',{cx:44,cy:-66,r:21,fill:RED},p);tx(p,'1',43,-56,29,CR,700);cut(p,rr(-84,2,168,42,21),CR);tx(p,'Price alert',0,33,29,INK);},
+ p=>{cut(p,rr(-88,-70,176,140,8),CR);tx(p,'News',-70,-32,36,INK,700,'start');el('path',{d:'M-70 -18H70',stroke:INK,'stroke-width':4},p);el('rect',{x:-70,y:-4,width:60,height:54,fill:GR},p);el('path',{d:'M-62 38l16 -18 12 10 16 -24',fill:'none',stroke:CR,'stroke-width':5,'stroke-linecap':'round','stroke-linejoin':'round'},p);el('path',{d:'M4 2H70M4 18H70M4 34H70M4 48H46',stroke:'#c9b896','stroke-width':7,'stroke-linecap':'round'},p);},
+ p=>{cut(p,rr(-90,-74,180,148,14),CR);[[-48,18,RED],[-24,-34,GO],[0,38,GR]].forEach(([y,x,f])=>{el('path',{d:`M-66 ${y}H66`,stroke:'#d9ccb2','stroke-width':8,'stroke-linecap':'round'},p);el('path',{d:`M-66 ${y}H${x}`,stroke:f,'stroke-width':8,'stroke-linecap':'round'},p);el('circle',{cx:x,cy:y,r:11,fill:f},p);});tx(p,'Strategy',0,54,31,INK);}];
+// EDIT ME 1 · where each tool rests: x, y, tilt, scale. Overlap her outline or the moon edge, never the title.
+const POS=[[1192,268,-6,1.06],[985,196,-7,1],[962,590,-6,.88],[1372,170,8,.9],[1000,398,6,.94],[770,262,-9,.94]];
+// EDIT ME 2 · MX,MY = just below the lip of the container; OR = order the tools pop out
+const MX=1250,MY=745,OR=[1,4,3,5,2,0];
+const TL=POS.map((s,i)=>{const back=el('g',{},$('tools')),k=OR.indexOf(i);DRAW[i](back);return{s,g:back,i,k,front:i===0||i===2};});
+// sparkles thrown up with each tool
+const SPK=[];TL.forEach(t=>{for(let j=0;j<7;j++){const a=-Math.PI/2+(j-3)*.3+sin(j*7+t.k)*.12;SPK.push({t,a,r:210+(j*53+t.k*31)%110,e:j%2?el('circle',{r:7.5,fill:'#fbf4e6'},$('tools')):el('path',{d:burst(19),fill:'#ffd48a'},$('tools'))});}});
+// a few things always peeking out of the sack
+{const P=$('peek');let g=el('g',{transform:'translate(1190 588) rotate(-15) scale(1.05)'},P);cut(g,rr(-40,-78,80,170,14),INK);el('path',{d:rr(-32,-68,64,150,8),fill:CR},g);el('path',{d:'M-22 -14l14 -14 11 9 20 -26',fill:'none',stroke:GR,'stroke-width':6,'stroke-linecap':'round','stroke-linejoin':'round'},g);el('rect',{x:-12,y:-62,width:24,height:6,rx:3,fill:INK},g);el('path',{d:'M-22 6H22M-22 18H8',stroke:'#c9b896','stroke-width':5,'stroke-linecap':'round'},g);el('path',{d:rr(-24,30,48,17,8),fill:RED},g);
+ g=el('g',{transform:'translate(1312 590) rotate(9) scale(1.02)'},P);el('path',{d:'M0 -50V-72',stroke:INK,'stroke-width':6},g);el('circle',{cy:-76,r:9,fill:RED},g);cut(g,rr(-54,-52,108,92,26),GO);el('path',{d:rr(-41,-34,82,46,20),fill:INK},g);el('circle',{cx:-17,cy:-11,r:8,fill:CR},g);el('path',{d:'M8 -9q9 -10 18 0',fill:'none',stroke:CR,'stroke-width':5,'stroke-linecap':'round'},g);}
+// EDIT ME 4 · timing in seconds: return start/stagger/length, then pop start/stagger/length
+const IN0=2.9,IS=.16,ID=.75,OUT0=4.75,OS=.3,OD=1.05;
+const back=x=>1+2.2*Math.pow(x-1,3)+1.2*Math.pow(x-1,2),io=x=>x*x*x*(x*(6*x-15)+10);
+const snow=(p,n,r0,r1,k0,seed)=>[...Array(n)].map((_,i)=>({x:(i*(1920*.618)+seed*97)%1920,y:(i*.7548+seed*.13)%1,k:k0+(i%2),a:14+(i*13)%22,s:i,e:el('circle',{r:(r0+(i*.37%1)*(r1-r0)).toFixed(1)},p)}));
+const SN=[...snow($('snowB'),70,2,4.5,1,1),...snow($('snowF'),16,5,8,1,5).map(s=>(s.f=1,s))];
+const place=(o,t,w)=>{const[x,y,r,s]=o.s,a0=IN0+(5-o.k)*IS,b0=OUT0+o.k*OS;let q,sc,up=0;
+ if(t<a0||t>=b0+OD){q=1;sc=1;}
+ else if(t<a0+ID){const p=(t-a0)/ID;q=1-io(p);sc=1-.7*ss(.4,1,p);up=sin(Math.PI*io(p))*110;}
+ else if(t<b0){q=0;sc=0;}
+ else{const p=(t-b0)/OD;q=back(p);sc=.3+.7*back(cl(p*1.1));up=sin(Math.PI*cl(q))*190;}
+ const hx=7*sin(w+o.i*1.9),hy=9*sin(w*2+o.i*2.3);
+ return{x:MX+(x+hx-MX)*q,y:MY+(y+hy-MY)*q-up,q,sc,a0,b0,rot:r+2.4*sin(w*2+o.i)-(1-q)*(x>1200?-26:32),s};};
+const TR=[];TL.forEach(o=>{for(let j=1;j<=9;j++)TR.push({o,j,e:el('circle',{r:(9.5-j*.8).toFixed(1),fill:j%3?'#eeb348':'#fbf4e6'},null)});});
+{const g=el('g',{},null);$('tools').insertBefore(g,$('peek').nextSibling);TR.forEach(t=>g.appendChild(t.e));}
+function render(T){
+ const t=((T%L)+L)%L,w=TAU*t/L;let sq=0;
+ TL.forEach(o=>{const p=place(o,t,w);
+  o.g.setAttribute('transform',`translate(${p.x.toFixed(2)} ${p.y.toFixed(2)}) rotate(${p.rot.toFixed(2)}) scale(${(p.s*p.sc).toFixed(3)})`);
+  o.g.setAttribute('visibility',p.sc?'visible':'hidden');
+  const d=t-p.b0;if(d>-.12&&d<.6)sq+=d<0?-(d+.12)/.12:-Math.exp(-6*d)*cos(d*17);});
+ TR.forEach(({o,j,e})=>{const b=OUT0+o.k*OS,u=t-j*.032;if(u<b||t>b+OD*.95){e.setAttribute('opacity',0);return;}const p=place(o,u,w);e.setAttribute('cx',(p.x+sin(j*5+o.i)*7).toFixed(1));e.setAttribute('cy',(p.y+cos(j*3+o.i)*7).toFixed(1));e.setAttribute('opacity',(ss(b+OD*.95,b+OD*.45,t)*(1-j*.07)).toFixed(3));});
+ SPK.forEach(o=>{const b=OUT0+o.t.k*OS,p=(t-b-.04)/.95;if(p<=0||p>=1){o.e.setAttribute('opacity',0);return;}const u=1-Math.pow(1-p,2.4);o.e.setAttribute('transform',`translate(${(MX+cos(o.a)*o.r*u*1.25).toFixed(1)} ${(640+sin(o.a)*o.r*1.5*u+130*p*p).toFixed(1)}) rotate(${90*p}) scale(${(1-p*.5).toFixed(2)})`);o.e.setAttribute('opacity',ss(1,.55,p).toFixed(3));});
+ const ro=.75*sin(w-.4)+.12*Math.max(-1,Math.min(1,sq)),dy=2+2*cos(w*2);
+ $('fb').style.transform=$('ff').style.transform=`translateY(${dy.toFixed(2)}px) rotate(${ro.toFixed(3)}deg)`;
+ $('peek').setAttribute('transform',`translate(0 ${dy.toFixed(2)}) rotate(${ro.toFixed(3)} 1402.9 1121)`);
+ SN.forEach(s=>{const p=(s.y+s.k*t/L)%1;const X=s.x+s.a*sin(w*2+s.s),Y=-20+p*1120,box=(l,r,t,b)=>Math.max(ss(0,45,l-X),ss(0,45,X-r),ss(0,45,t-Y),ss(0,45,Y-b));const o=box(100,850,450,770)*box(105,400,105,215)*(s.k&&s.f?box(1390,1520,120,270):1);s.e.setAttribute('cx',X.toFixed(1));s.e.setAttribute('cy',Y.toFixed(1));s.e.setAttribute('opacity',(ss(0,.05,p)*ss(1,.9,p)*.9*o).toFixed(3));});
+ LT.forEach(l=>l.h.setAttribute('opacity',(.1+.24*Math.pow(.5+.5*sin(w*4+l.k*TAU/4),2)).toFixed(3)));
+ ST.forEach(s=>s.g.setAttribute('transform',`translate(${s.x} ${s.y}) scale(${(.85+.22*sin(w*3+s.i*1.7)).toFixed(3)})`));
+}
+window.render=render;
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);$('stage').style.transform=`scale(${s})`;$('wrap').style.width=1920*s+'px';$('wrap').style.height=1080*s+'px';}
+addEventListener('resize',fit);fit();
+const t0=performance.now();render(0);
+(function loop(){if(!window.__manual)render((performance.now()-t0)/1000);requestAnimationFrame(loop);})();
+}
+</script></body></html>

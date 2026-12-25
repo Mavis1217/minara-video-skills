@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your 2026, in a letter</title>
+<meta name="claude:search" content="A looping New Year motion poster for Minara. On textured midnight-blue paper, a cream envelope addressed To: You, From: Minara, with a Minara postage stamp and a Dec 31 2026 postmark, floats while a letter beginning Dear you slides gently out and gold dust rises. Title Your 2026, in a letter.">
+<style>
+@font-face{font-family:"Geist";src:url(../assets/Geist-Variable.woff2) format("woff2");font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:#0f1a2e;overflow:hidden}
+body{display:flex;align-items:center;justify-content:center}
+#wrap{position:relative}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;font-family:"Geist",system-ui,sans-serif;color:#f4ebdd;
+ background:#16223a url(../assets/textures/navy.jpg) center/cover}
+.abs{position:absolute}
+#logo{left:120px;top:92px;display:flex;align-items:center;gap:18px}
+#logo img.av{width:70px;height:70px;border-radius:50%}
+#logo img.wm{height:40px}
+#kick{left:120px;top:322px;font-size:32px;font-weight:550;color:#e8b85a;letter-spacing:-.3px}
+#title{left:114px;top:378px;font-size:104px;font-weight:650;letter-spacing:-4px;line-height:1.02;white-space:nowrap}
+#sub{left:120px;top:622px;font-size:38px;font-weight:400;line-height:1.4;color:rgba(244,235,221,.78);letter-spacing:-.6px;white-space:nowrap}
+#foot{left:120px;top:880px;display:flex;align-items:center;gap:14px;font-size:32px;font-weight:550;color:#f4ebdd;letter-spacing:-.4px}
+#foot svg{flex:none}
+svg#art{position:absolute;left:0;top:0}
+#grain{inset:0;background:url(../assets/textures/cream.jpg) center/cover;mix-blend-mode:soft-light;opacity:.5;pointer-events:none}
+</style></head><body>
+<div id="wrap"><div id="stage">
+ <div id="logo" class="abs"><img class="av" src="../assets/brand/minara-avatar-circle.png"><img class="wm" src="../assets/brand/minara-wordmark-white.png"></div>
+ <div id="kick" class="abs">Pause the trades for a minute.</div>
+ <div id="title" class="abs">Your 2026,<br>in a letter.</div>
+ <div id="sub" class="abs">Ask your Minara to write you one: what it noticed,<br>and what it never got the chance to say.</div>
+ <div id="foot" class="abs">Prompt in the post below<svg width="30" height="30" viewBox="0 0 30 30"><path d="M15 5v19M7 16l8 8 8-8" stroke="#e8b85a" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+ <svg id="art" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+   <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="5" result="t"/>
+    <feDisplacementMap in="SourceGraphic" in2="t" scale="3.5" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="2" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -.9 1.35" result="m"/>
+    <feComposite in="d" in2="m" operator="in"/>
+   </filter>
+   <filter id="edge" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="5" result="t"/>
+    <feDisplacementMap in="SourceGraphic" in2="t" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+   </filter>
+   <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="22"/></filter>
+   <clipPath id="stampClip"><rect x="-44" y="-52" width="88" height="88" rx="2"/></clipPath>
+   <clipPath id="letterClip"><rect x="-400" y="-600" width="800" height="452"/></clipPath>
+   <path id="pmArc" d="M-42 0 A42 42 0 0 1 42 0"/>
+  </defs>
+  <g id="dust"></g>
+  <g id="stars"></g>
+  <ellipse id="shad" cx="1380" cy="930" rx="330" ry="34" fill="#050a14" opacity=".55" filter="url(#shadow)"/>
+  <g id="env">
+   <g filter="url(#rough)">
+    <path d="M-330 -150 L0 -340 L330 -150 Z" fill="#d6c3a0"/>
+    <path d="M-330 -150 L0 -340 L330 -150 Z" fill="none" stroke="#c4ae86" stroke-width="3"/>
+    <rect x="-330" y="-150" width="660" height="420" rx="6" fill="#cdb995"/>
+   </g>
+   <g clip-path="url(#letterClip)">
+    <g id="letter" filter="url(#edge)">
+     <rect x="-290" y="-330" width="580" height="560" rx="4" fill="#fbf6ec"/>
+     <text x="-246" y="-262" font-family="Geist" font-size="38" font-weight="560" fill="#1d2433" letter-spacing="-1">Dear you,</text>
+     <text x="246" y="-264" text-anchor="end" font-family="Geist" font-size="21" font-weight="450" fill="#8a8172">Dec 31, 2026</text>
+     <rect x="-246" y="-226" width="470" height="7" rx="3.5" fill="#d9d0c0"/>
+     <rect x="-246" y="-198" width="420" height="7" rx="3.5" fill="#d9d0c0"/>
+     <rect x="-246" y="-170" width="450" height="7" rx="3.5" fill="#d9d0c0"/>
+    </g>
+   </g>
+   <g filter="url(#edge)">
+    <rect x="-330" y="-150" width="660" height="420" rx="6" fill="#efe4cf"/>
+    <path d="M-330 270 L-20 60 Q0 48 20 60 L330 270" fill="none" stroke="#dccdb2" stroke-width="3"/>
+    <path d="M-330 -150 L-120 70 M330 -150 L120 70" stroke="#e3d6bd" stroke-width="2.5" fill="none"/>
+    <g transform="translate(222 -52)">
+     <rect x="-56" y="-66" width="112" height="132" fill="#fbf6ec"/>
+     <g id="perf"></g>
+     <image href="../assets/brand/minara-avatar-square.jpg" x="-44" y="-52" width="88" height="88" clip-path="url(#stampClip)" preserveAspectRatio="xMidYMid slice"/>
+     <text x="0" y="56" text-anchor="middle" font-family="Geist" font-size="15" font-weight="650" fill="#b8352a" letter-spacing="1">2026</text>
+    </g>
+    <g transform="translate(118 -28) rotate(-12)" opacity=".72">
+     <circle r="50" fill="none" stroke="#9b3a2e" stroke-width="3"/>
+     <circle r="38" fill="none" stroke="#9b3a2e" stroke-width="1.6"/>
+     <text font-family="Geist" font-size="15" font-weight="700" fill="#9b3a2e" text-anchor="middle" y="-6">DEC 31</text>
+     <text font-family="Geist" font-size="15" font-weight="700" fill="#9b3a2e" text-anchor="middle" y="14">2026</text>
+     <path d="M-60 -18 q 15 -8 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 M-60 2 q 15 -8 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 M-60 22 q 15 -8 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0" transform="translate(-170 0)" fill="none" stroke="#9b3a2e" stroke-width="2.4"/>
+    </g>
+    <text x="-262" y="150" font-family="Geist" font-size="44" font-weight="600" fill="#1d2433" letter-spacing="-1.4">To: You</text>
+    <rect x="-262" y="168" width="300" height="2.5" fill="#1d2433" opacity=".35"/>
+    <text x="-262" y="214" font-family="Geist" font-size="28" font-weight="450" fill="#6d6455" letter-spacing="-.5">From: Minara</text>
+   </g>
+  </g>
+ </svg>
+ <div id="grain" class="abs"></div>
+</div></div>
+<script>
+{
+const L=6,TAU=Math.PI*2,NS='http://www.w3.org/2000/svg';
+const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
+// stamp perforation: bites along the edges
+const perf=document.getElementById('perf');
+for(let x=-56;x<=56;x+=11.2){el('circle',{cx:x,cy:-66,r:4.2,fill:'#efe4cf'},perf);el('circle',{cx:x,cy:66,r:4.2,fill:'#efe4cf'},perf);}
+for(let y=-66;y<=66;y+=11){el('circle',{cx:-56,cy:y,r:4.2,fill:'#efe4cf'},perf);el('circle',{cx:56,cy:y,r:4.2,fill:'#efe4cf'},perf);}
+// gold dust rising
+const dust=document.getElementById('dust');
+const D=[];for(let i=0;i<34;i++){D.push({x:980+((i*167)%860),y0:((i*263)%700),r:1.4+((i*7)%4)*.7,k:1+(i%2),ph:(i*0.618)%1*TAU});}
+D.forEach(d=>d.c=el('circle',{r:d.r,fill:'#f1cc7a'},dust));
+// starbursts
+function burst(n,r1,r2){let d='';for(let i=0;i<n*2;i++){const a=i*Math.PI/n-Math.PI/2,r=i%2?r2:r1;d+=(i?'L':'M')+(Math.cos(a)*r).toFixed(1)+' '+(Math.sin(a)*r).toFixed(1);}return d+'Z';}
+const stars=document.getElementById('stars');
+const ST=[[1060,230,26],[1760,200,20],[1800,700,15],[990,760,13],[1640,110,11],[860,180,10]];
+const S=ST.map(([x,y,r],i)=>{const g=el('g',{},stars);el('path',{d:burst(4,r,r*.28),fill:'#e8b85a'},g);return {g,x,y,i};});
+const env=document.getElementById('env'),letter=document.getElementById('letter'),shad=document.getElementById('shad');
+const eio=x=>-(Math.cos(Math.PI*x)-1)/2;
+function render(T){
+ const t=((T%L)+L)%L,ph=t/L,w=TAU*ph;
+ const fy=7*Math.sin(w), rot=-4.5+0.7*Math.sin(w+0.6);
+ env.setAttribute('transform',`translate(1380 ${610+fy}) rotate(${rot})`);
+ shad.setAttribute('rx',330-6*Math.sin(w));shad.setAttribute('opacity',.5-.05*Math.sin(w));
+ // letter eases out a little and settles back, a beat behind the float
+ const out=eio(0.5-0.5*Math.cos(w-0.5));
+ letter.setAttribute('transform',`translate(0 ${-26*out})`);
+ D.forEach(d=>{const p=((d.y0/700)+ph*d.k)%1;const y=1000-p*820,x=d.x+Math.sin(w*d.k+d.ph)*12;
+  d.c.setAttribute('cx',x);d.c.setAttribute('cy',y);d.c.setAttribute('opacity',(Math.sin(Math.PI*p)*.85).toFixed(3));});
+ S.forEach(s=>{const k=.85+.2*Math.sin(w*2+s.i*1.7);s.g.setAttribute('transform',`translate(${s.x} ${s.y}) scale(${k})`);s.g.setAttribute('opacity',.6+.4*Math.sin(w*2+s.i*1.7));});
+}
+window.render=render;
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);document.getElementById('stage').style.transform=`scale(${s})`;const w=document.getElementById('wrap');w.style.width=1920*s+'px';w.style.height=1080*s+'px';}
+addEventListener('resize',fit);fit();
+const t0=performance.now();
+function loop(){if(!window.__manual)render((performance.now()-t0)/1000);requestAnimationFrame(loop);}
+render(0);requestAnimationFrame(loop);
+}
+</script></body></html>

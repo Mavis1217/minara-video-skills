@@ -1,0 +1,5 @@
+# brand and character art stays out of the public repo
+brand/*.png
+brand/*.jpg
+characters/*.webp
+characters/*.png

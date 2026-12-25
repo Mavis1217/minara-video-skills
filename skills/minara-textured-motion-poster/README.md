@@ -12,6 +12,7 @@ Quiet, object-only variants (on request): [New Year letter](preview/new-year-let
 
 - `scripts/cutout.py`: background removal + the front layer that lets props come out of a container
 - `scripts/check_poster.py`: measures headline size, empty canvas, text, motion and loop
+- `scripts/check_smooth.py`: tracks her face in the MP4 and fails on stutter
 - `scripts/render_mp4.py`, `scripts/make_paper.py`, `scripts/inline_assets.py`
 
 The logo and character art are not committed: see [assets/brand](assets/brand/README.md) and

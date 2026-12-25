@@ -15,6 +15,10 @@ body{display:flex;align-items:center;justify-content:center}
 #logo{left:120px;top:122px;display:flex;align-items:center;gap:18px}
 #logo .av{width:78px;height:78px}#logo .wm{height:42px;margin-top:-6px}
 #title{left:111px;top:452px;font-size:154px;font-weight:660;letter-spacing:-7.4px;line-height:.98;white-space:nowrap;-webkit-text-stroke:.8px #f7efe0}
+.fig,#peek,.tool{will-change:transform}
+#peek{transform-origin:1402.9px 1121px}
+.tool{position:absolute;left:-150px;top:-130px;width:300px;height:260px;transform-origin:150px 130px;overflow:visible}
+#cards{position:absolute;left:0;top:0}
 .fig{left:792px;top:52px;width:1454.6px;height:1113.6px;transform-origin:42% 96%}
 #fb{filter:drop-shadow(9px 9px 0 rgba(6,30,21,.42))}
 #grain{inset:0;background:url(../assets/textures/cream.jpg) center/cover;mix-blend-mode:multiply;opacity:.3;pointer-events:none}
@@ -37,14 +41,15 @@ body{display:flex;align-items:center;justify-content:center}
  </defs>
  <g id="rays"></g>
  <g filter="url(#rough)"><circle cx="1430" cy="560" r="500" fill="#2f7453"/><g id="tone" clip-path="url(#mc)" fill="#5d9c74"></g></g>
- <g id="stars"></g>
  <g id="trees" filter="url(#rough)"></g>
  <g filter="url(#edge)"><path d="M-20 985C260 915 560 1010 900 962S1500 905 1940 975V1100H-20Z" fill="#cfdccb"/><path d="M-20 1020C300 960 640 1040 980 992S1620 960 1940 1010V1100H-20Z" fill="#f7efe0"/></g>
-  <g id="snowB" fill="#f7efe0"></g><g id="snowF" fill="#fffaf0"></g>
- <g id="cord"></g>
-</svg>
+ </svg>
+<svg width="1920" height="1080" viewBox="0 0 1920 1080"><g id="stars"></g><g id="snowB" fill="#f7efe0"></g><g id="snowF" fill="#fffaf0"></g><g id="cord"></g></svg>
 <img id="fb" class="abs fig" src="../assets/characters/minara-sack.webp" alt="Minara">
-<svg id="tools" width="1920" height="1080" viewBox="0 0 1920 1080"><g id="peek"></g></svg>
+<svg id="peek" width="1920" height="1080" viewBox="0 0 1920 1080"></svg>
+<svg id="trail" width="1920" height="1080" viewBox="0 0 1920 1080"></svg>
+<div id="cards"></div>
+<svg id="tools" width="1920" height="1080" viewBox="0 0 1920 1080"></svg>
 <img id="ff" class="abs fig" src="../assets/characters/minara-sack-front.webp" alt="">
 <svg id="over" width="1920" height="1080" viewBox="0 0 1920 1080"></svg>
 <svg width="1920" height="1080" viewBox="0 0 1920 1080"><g filter="url(#edge)"><path d="M700 1100C850 1052 1010 1026 1180 1034S1500 1062 1640 1040S1850 1010 1940 1016V1110H700Z" fill="#fffaf0"/><path d="M1010 1052q120 -26 260 -6M1660 1056q90 -20 190 -18" fill="none" stroke="#cfdccb" stroke-width="6" stroke-linecap="round"/></g></svg>
@@ -89,7 +94,7 @@ const DRAW=[
 const POS=[[1192,268,-6,1.06],[985,196,-7,1],[962,590,-6,.88],[1372,170,8,.9],[1000,398,6,.94],[770,262,-9,.94]];
 // EDIT ME 2 · MX,MY = just below the lip of the container; OR = order the tools pop out
 const MX=1250,MY=745,OR=[1,4,3,5,2,0];
-const TL=POS.map((s,i)=>{const back=el('g',{},$('tools')),k=OR.indexOf(i);DRAW[i](back);return{s,g:back,i,k,front:i===0||i===2};});
+const TL=POS.map((s,i)=>{const back=el('svg',{class:'tool',viewBox:'-150 -130 300 260'},$('cards')),k=OR.indexOf(i);DRAW[i](back);return{s,g:back,i,k,front:i===0||i===2};});
 // sparkles thrown up with each tool
 const SPK=[];TL.forEach(t=>{for(let j=0;j<7;j++){const a=-Math.PI/2+(j-3)*.3+sin(j*7+t.k)*.12;SPK.push({t,a,r:210+(j*53+t.k*31)%110,e:j%2?el('circle',{r:7.5,fill:'#fbf4e6'},$('tools')):el('path',{d:burst(19),fill:'#ffd48a'},$('tools'))});}});
 // a few things always peeking out of the sack
@@ -108,18 +113,17 @@ const place=(o,t,w)=>{const[x,y,r,s]=o.s,a0=IN0+(5-o.k)*IS,b0=OUT0+o.k*OS;let q,
  const hx=7*sin(w+o.i*1.9),hy=9*sin(w*2+o.i*2.3);
  return{x:MX+(x+hx-MX)*q,y:MY+(y+hy-MY)*q-up,q,sc,a0,b0,rot:r+2.4*sin(w*2+o.i)-(1-q)*(x>1200?-26:32),s};};
 const TR=[];TL.forEach(o=>{for(let j=1;j<=9;j++)TR.push({o,j,e:el('circle',{r:(9.5-j*.8).toFixed(1),fill:j%3?'#eeb348':'#fbf4e6'},null)});});
-{const g=el('g',{},null);$('tools').insertBefore(g,$('peek').nextSibling);TR.forEach(t=>g.appendChild(t.e));}
+{const g=el('g',{},null);$('trail').appendChild(g);TR.forEach(t=>g.appendChild(t.e));}
 function render(T){
- const t=((T%L)+L)%L,w=TAU*t/L;let sq=0;
+ const t=((T%L)+L)%L,w=TAU*t/L;
  TL.forEach(o=>{const p=place(o,t,w);
-  o.g.setAttribute('transform',`translate(${p.x.toFixed(2)} ${p.y.toFixed(2)}) rotate(${p.rot.toFixed(2)}) scale(${(p.s*p.sc).toFixed(3)})`);
-  o.g.setAttribute('visibility',p.sc?'visible':'hidden');
-  const d=t-p.b0;if(d>-.12&&d<.6)sq+=d<0?-(d+.12)/.12:-Math.exp(-6*d)*cos(d*17);});
+  o.g.style.transform=`translate(${p.x.toFixed(2)}px,${p.y.toFixed(2)}px) rotate(${p.rot.toFixed(2)}deg) scale(${(p.s*p.sc).toFixed(3)})`;
+  o.g.style.visibility=p.sc?'visible':'hidden';});
  TR.forEach(({o,j,e})=>{const b=OUT0+o.k*OS,u=t-j*.032;if(u<b||t>b+OD*.95){e.setAttribute('opacity',0);return;}const p=place(o,u,w);e.setAttribute('cx',(p.x+sin(j*5+o.i)*7).toFixed(1));e.setAttribute('cy',(p.y+cos(j*3+o.i)*7).toFixed(1));e.setAttribute('opacity',(ss(b+OD*.95,b+OD*.45,t)*(1-j*.07)).toFixed(3));});
  SPK.forEach(o=>{const b=OUT0+o.t.k*OS,p=(t-b-.04)/.95;if(p<=0||p>=1){o.e.setAttribute('opacity',0);return;}const u=1-Math.pow(1-p,2.4);o.e.setAttribute('transform',`translate(${(MX+cos(o.a)*o.r*u*1.25).toFixed(1)} ${(640+sin(o.a)*o.r*1.5*u+130*p*p).toFixed(1)}) rotate(${90*p}) scale(${(1-p*.5).toFixed(2)})`);o.e.setAttribute('opacity',ss(1,.55,p).toFixed(3));});
- const ro=.75*sin(w-.4)+.12*Math.max(-1,Math.min(1,sq)),dy=2+2*cos(w*2);
- $('fb').style.transform=$('ff').style.transform=`translateY(${dy.toFixed(2)}px) rotate(${ro.toFixed(3)}deg)`;
- $('peek').setAttribute('transform',`translate(0 ${dy.toFixed(2)}) rotate(${ro.toFixed(3)} 1402.9 1121)`);
+ // The figure rides ONE slow sine. Never add recoil, bounce or per-tool impulses to her: it reads as stutter.
+ const dy=2+2*cos(w*2),ro=.75*sin(w-.4),tf=`translate3d(0,${dy.toFixed(3)}px,0) rotate(${ro.toFixed(4)}deg)`;
+ $('fb').style.transform=$('ff').style.transform=$('peek').style.transform=tf;
  SN.forEach(s=>{const p=(s.y+s.k*t/L)%1;const X=s.x+s.a*sin(w*2+s.s),Y=-20+p*1120,box=(l,r,t,b)=>Math.max(ss(0,45,l-X),ss(0,45,X-r),ss(0,45,t-Y),ss(0,45,Y-b));const o=box(100,850,450,770)*box(105,400,105,215)*(s.k&&s.f?box(1390,1520,120,270):1);s.e.setAttribute('cx',X.toFixed(1));s.e.setAttribute('cy',Y.toFixed(1));s.e.setAttribute('opacity',(ss(0,.05,p)*ss(1,.9,p)*.9*o).toFixed(3));});
  LT.forEach(l=>l.h.setAttribute('opacity',(.1+.24*Math.pow(.5+.5*sin(w*4+l.k*TAU/4),2)).toFixed(3)));
  ST.forEach(s=>s.g.setAttribute('transform',`translate(${s.x} ${s.y}) scale(${(.85+.22*sin(w*3+s.i*1.7)).toFixed(3)})`));

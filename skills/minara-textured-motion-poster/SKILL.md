@@ -115,6 +115,13 @@ in the public repo, see `assets/brand/README.md`. Between "tt" or other touching
 Rules:
 - Everything is a pure function of `t`, periodic in the loop length. Expose `window.render(t)` and stop the page's own loop when `window.__manual` is true.
 - **The character moves only as one rigid paper cut-out** (+-0.8 to 1.7 degrees, up to 17 px). Never bend, warp or puppet arms, hair or skirt: it looks broken. The front layer and anything peeking out share exactly her transform.
+- **She must glide.** The figure rides one slow sine (4-8 s period) and nothing else. No recoil, squash or
+  bounce when a tool pops: six impulses in two seconds read as stutter. Put the energy in the tools and sparks.
+- **Subpixel movement:** the figure, the peeking items and each tool are separate elements with
+  `will-change: transform`, moved by CSS transform with 3+ decimals. Without it Chrome snaps pictures to
+  whole pixels and slow motion ticks. Keep SVG filters off anything repainted every frame (snow, stars, trails
+  live in their own unfiltered `<svg>`), or the web version drops frames.
+- Verify on the MP4: `python3 scripts/check_smooth.py out.mp4 --box x,y,w,h` with a box on her face.
 - Other events that work: letter pulled from an envelope and unfolded, fireworks lighting the scene, a door opening. No 3D flips, no hard cuts.
 
 ## 7. Check, then deliver
@@ -145,6 +152,7 @@ Deliver the MP4 and a 3840x2160 still of frame 0. Other sizes: build the page at
 | Small copies of icons drifting over the cards | Each tool exists once |
 | Muted arch close to the background colour | Disc clearly lighter, growing halftone |
 | Limbs or hair animated separately | One rigid cut-out |
+| Character jolts each time a tool pops out | One slow sine, no impulses, own GPU layer |
 | Outfit in one flat red with black tights and boots | Two-colour outfit with fur, gold detail and coloured shoes |
 
 ## Ink texture recipes (in every example)
